@@ -1,0 +1,8 @@
+# Simulated "outside world" for the demo app.
+# Run with:  dotnet run -- --script scripts/press-button.txt
+
+wait-open 17     # wait until the app opens the button pin
+wait 1500
+press 17         # pull-up input, so this drives it Low
+wait 300
+release 17

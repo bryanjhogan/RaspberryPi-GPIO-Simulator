@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>GpioSim</RootNamespace>
+
+    <!-- NuGet package metadata (used by `dotnet pack`) -->
+    <PackageId>GpioSim</PackageId>
+    <Version>0.1.0</Version>
+    <Description>A Raspberry Pi GPIO simulator for System.Device.Gpio. Run and test GpioController code on any machine, with a live 40-pin header display, keyboard and scripted inputs.</Description>
+    <PackageTags>raspberry-pi;gpio;simulator;iot;System.Device.Gpio</PackageTags>
+    <RepositoryUrl>https://github.com/bryanjhogan/pi-simulator</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/bryanjhogan/pi-simulator</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Device.Gpio" Version="4.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>
