@@ -1,4 +1,4 @@
-namespace GpioSim;
+namespace RaspberryPi.GpioSim;
 
 /// <summary>Minimal ANSI colour helpers. Colour is off when output is redirected or NO_COLOR is set.</summary>
 public static class Ansi

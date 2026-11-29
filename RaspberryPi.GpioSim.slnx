@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/RaspberryPi.GpioSim.Demo/RaspberryPi.GpioSim.Demo.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/RaspberryPi.GpioSim/RaspberryPi.GpioSim.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RaspberryPi.GpioSim.Tests/RaspberryPi.GpioSim.Tests.csproj" />
+  </Folder>
+</Solution>

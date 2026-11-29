@@ -1,6 +1,6 @@
 **This is provided as is. It's good enough for my needs right now. I may improve if it I have specific need, but at present I am not planing to add to it.** 
 
-# GpioSim: a Raspberry Pi GPIO simulator for .NET
+# RaspberryPi.GpioSim: a Raspberry Pi GPIO simulator for .NET
 
 [![build](https://github.com/bryanjhogan/pi-simulator/actions/workflows/build.yml/badge.svg)](https://github.com/bryanjhogan/pi-simulator/actions/workflows/build.yml)
 
@@ -8,9 +8,9 @@ Write and test Raspberry Pi GPIO code on any machine (Windows, macOS or Linux) w
 The same app runs unchanged on a real Pi.
 
 Your app uses the standard [`System.Device.Gpio`](https://www.nuget.org/packages/System.Device.Gpio)
-`GpioController`. Off the Pi, GpioSim's simulated driver sits behind it. You can watch the pins
-change on a live drawing of the 40-pin header, press simulated buttons from the keyboard, or play
-inputs from a script. On a Pi, the real driver is used automatically.
+`GpioController`. Off the Pi, the simulated driver sits behind it. You can watch
+the pins change on a live drawing of the 40-pin header, press simulated buttons from the keyboard,
+or play inputs from a script. On a Pi, the real driver is used automatically.
 
 ```
   Raspberry Pi 40-pin header  (simulated)
@@ -31,7 +31,7 @@ inputs from a script. On a Pi, the real driver is used automatically.
 ## Contents
 
 - [Quick start](#quick-start)
-- [Using GpioSim in your app](#using-gpiosim-in-your-app)
+- [Using RaspberryPi.GpioSim in your app](#using-raspberrypigpiosim-in-your-app)
 - [How it works](#how-it-works)
 - [Command-line options](#command-line-options)
 - [Simulated inputs](#simulated-inputs)
@@ -48,7 +48,7 @@ Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 ```bash
 git clone https://github.com/bryanjhogan/pi-simulator.git
 cd pi-simulator
-dotnet run --project samples/GpioSim.Demo
+dotnet run --project samples/RaspberryPi.GpioSim.Demo
 ```
 
 The demo app does four things:
@@ -61,23 +61,23 @@ The demo app does four things:
 Other ways to run it:
 
 ```bash
-dotnet run --project samples/GpioSim.Demo -- --display log      # scrolling log instead of the board
-cd samples/GpioSim.Demo && dotnet run -- --script scripts/press-button.txt   # a script presses the button
+dotnet run --project samples/RaspberryPi.GpioSim.Demo -- --display log      # scrolling log instead of the board
+cd samples/RaspberryPi.GpioSim.Demo && dotnet run -- --script scripts/press-button.txt   # a script presses the button
 ```
 
-## Using GpioSim in your app
+## Using the simulator in your app
 
-Reference the library from your app's project file:
+Add the [RaspberryPi.GpioSim package](https://www.nuget.org/packages/RaspberryPi.GpioSim) to your app:
 
-```xml
-<ProjectReference Include="path/to/pi-simulator/src/GpioSim/GpioSim.csproj" />
+```bash
+dotnet add package RaspberryPi.GpioSim
 ```
 
 Then get your `GpioController` from `GpioHost`:
 
 ```csharp
 using System.Device.Gpio;
-using GpioSim;
+using RaspberryPi.GpioSim;
 
 using var hw = GpioHost.Create(args);   // real GPIO on a Pi, the simulator everywhere else
 var gpio = hw.Controller;               // a normal System.Device.Gpio.GpioController
@@ -149,9 +149,10 @@ set.
 ### Pin numbers
 
 `System.Device.Gpio` uses **GPIO (BCM) numbers**, not physical pin numbers.
-`gpio.OpenPin(24, ...)` means GPIO 24, which is **physical pin 18** on the header. GpioSim works the
-same way. The board and the log show both numbers (`GPIO24 (18)`), so you can see where to connect
-the wire. `PiHeader.PhysicalPinOf(gpio)` gives you the mapping in code.
+`gpio.OpenPin(24, ...)` means GPIO 24, which is **physical pin 18** on the header.
+RaspberryPi.GpioSim works the same way. The board and the log show both numbers (`GPIO24 (18)`),
+so you can see where to connect the wire. `PiHeader.PhysicalPinOf(gpio)` gives you the mapping in
+code.
 
 ## Command-line options
 
@@ -192,7 +193,7 @@ at the same time.
 
 ## Using the simulator in unit tests
 
-Reference `GpioSim` from your test project and use the driver directly:
+Reference `RaspberryPi.GpioSim` from your test project and use the driver directly:
 
 ```csharp
 var sim = new SimulatedGpioDriver();
@@ -215,7 +216,7 @@ Scripts work in tests too:
 await SimScript.RunAsync(sim, SimScript.Parse(["press 17", "wait 100", "release 17"]));
 ```
 
-See [`tests/GpioSim.Tests`](tests/GpioSim.Tests) for more examples.
+See [`tests/RaspberryPi.GpioSim.Tests`](https://github.com/bryanjhogan/pi-simulator/tree/main/tests/RaspberryPi.GpioSim.Tests) for more examples.
 
 ## Running on a real Raspberry Pi
 
@@ -226,11 +227,11 @@ simulator code is never used. Publish and copy the app:
 
 ```bash
 # 64-bit Raspberry Pi OS; use linux-arm for 32-bit
-dotnet publish samples/GpioSim.Demo -c Release -r linux-arm64 --self-contained -o publish
+dotnet publish samples/RaspberryPi.GpioSim.Demo -c Release -r linux-arm64 --self-contained -o publish
 scp -r publish/ <user>@<your-pi>:~/gpio-app/
 ```
 
-Then on the Pi run `~/gpio-app/GpioSim.Demo`. Add `--real` if you want it to fail loudly instead of
+Then on the Pi run `~/gpio-app/RaspberryPi.GpioSim.Demo`. Add `--real` if you want it to fail loudly instead of
 ever falling back to the simulator.
 
 On the Pi:
@@ -242,13 +243,13 @@ On the Pi:
 - **Your user needs GPIO access.** That normally means membership in the `gpio` group, which the
   default user already has.
 
-The only cost of this option is that `GpioSim.dll` is copied to the Pi along with your app.
+The only cost of this option is that `RaspberryPi.GpioSim.dll` is copied to the Pi along with your app.
 
 ### Option 2: remove the simulator from the build entirely
 
 If you don't want any simulator code on the Pi, make two small changes to your app:
 
-1. Replace the host with a plain controller, and remove `using GpioSim;`:
+1. Replace the host with a plain controller, and remove `using RaspberryPi.GpioSim;`:
 
    ```csharp
    // using var hw = GpioHost.Create(args);
@@ -256,7 +257,7 @@ If you don't want any simulator code on the Pi, make two small changes to your a
    using var gpio = new GpioController();
    ```
 
-2. In your `.csproj`, replace the `GpioSim` project reference with a direct reference to
+2. In your `.csproj`, replace the `RaspberryPi.GpioSim` package reference with a direct reference to
    `System.Device.Gpio`:
 
    ```xml
@@ -269,18 +270,19 @@ The rest of your code is plain `GpioController` code and builds unchanged.
 
 ```
 pi-simulator/
-├── GpioSim.slnx                     solution
-├── Directory.Build.props            settings shared by all projects (net10.0, nullable, …)
-├── src/GpioSim/                     the library
-│   ├── GpioHost.cs                  chooses real hardware or the simulator and sets it up
-│   ├── SimulatedGpioDriver.cs       the in-memory GPIO driver
-│   ├── KeyboardInput.cs             keys 1–9 press and release simulated buttons
-│   ├── SimScript.cs                 script runner for simulated inputs
-│   └── Display/                     board and log displays, 40-pin header layout, colours
-├── samples/GpioSim.Demo/            demo app
-│   └── scripts/press-button.txt     example input script
-├── tests/GpioSim.Tests/             xUnit tests
-└── .github/workflows/build.yml      CI: build, test and pack on every push and pull request
+├── RaspberryPi.GpioSim.slnx            solution
+├── Directory.Build.props               settings shared by all projects (net10.0, nullable, …)
+├── src/RaspberryPi.GpioSim/            the library
+│   ├── GpioHost.cs                     chooses real hardware or the simulator and sets it up
+│   ├── SimulatedGpioDriver.cs          the in-memory GPIO driver
+│   ├── KeyboardInput.cs                keys 1–9 press and release simulated buttons
+│   ├── SimScript.cs                    script runner for simulated inputs
+│   └── Display/                        board and log displays, 40-pin header layout, colours
+├── samples/RaspberryPi.GpioSim.Demo/   demo app
+│   └── scripts/press-button.txt        example input script
+├── tests/RaspberryPi.GpioSim.Tests/    xUnit tests
+└── .github/workflows/build.yml         CI: build, test and pack on every push and pull request;
+                                        publish to nuget.org on v* tags
 ```
 
 Build and test everything:
@@ -302,5 +304,5 @@ The simulator models pin **logic** only:
 
 ## License
 
-Released under the [MIT License](LICENSE). You can copy, modify, use and distribute it for any
+Released under the [MIT License](https://github.com/bryanjhogan/pi-simulator/blob/main/LICENSE). You can copy, modify, use and distribute it for any
 purpose, as long as you keep the copyright and license notice.

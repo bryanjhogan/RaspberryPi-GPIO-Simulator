@@ -1,5 +1,5 @@
 ﻿using System.Device.Gpio;
-using GpioSim;
+using RaspberryPi.GpioSim;
 
 // Real GPIO on a Raspberry Pi, the simulator everywhere else.
 // Override with --simulate or --real; simulator options: --display board|log, --script <file>.

@@ -1,7 +1,7 @@
 using System.Device.Gpio;
 using System.Text;
 
-namespace GpioSim;
+namespace RaspberryPi.GpioSim;
 
 /// <summary>
 /// Creates the GpioController your app uses: the real hardware on a Pi, or the

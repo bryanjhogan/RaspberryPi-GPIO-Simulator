@@ -1,6 +1,6 @@
 using System.Device.Gpio;
 
-namespace GpioSim;
+namespace RaspberryPi.GpioSim;
 
 /// <summary>
 /// An in-memory GPIO driver. Pass it to <c>new GpioController(driver)</c> and your

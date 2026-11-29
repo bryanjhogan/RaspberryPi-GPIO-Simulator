@@ -2,12 +2,11 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <RootNamespace>GpioSim.Demo</RootNamespace>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../../src/GpioSim/GpioSim.csproj" />
+    <ProjectReference Include="../../src/RaspberryPi.GpioSim/RaspberryPi.GpioSim.csproj" />
   </ItemGroup>
 
 </Project>

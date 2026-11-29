@@ -1,4 +1,4 @@
-namespace GpioSim.Tests;
+namespace RaspberryPi.GpioSim.Tests;
 
 public class PiHeaderTests
 {
