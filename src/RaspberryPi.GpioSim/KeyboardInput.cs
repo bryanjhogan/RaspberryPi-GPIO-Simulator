@@ -1,6 +1,6 @@
 using System.Device.Gpio;
 
-namespace GpioSim;
+namespace RaspberryPi.GpioSim;
 
 /// <summary>
 /// Lets you press simulated buttons from the keyboard. Keys 1-9 map to the app's open

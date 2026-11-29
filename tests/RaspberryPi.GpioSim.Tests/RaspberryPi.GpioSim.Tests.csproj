@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../../src/GpioSim/GpioSim.csproj" />
+    <ProjectReference Include="../../src/RaspberryPi.GpioSim/RaspberryPi.GpioSim.csproj" />
   </ItemGroup>
 
   <ItemGroup>

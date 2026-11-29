@@ -1,6 +1,6 @@
 using System.Device.Gpio;
 
-namespace GpioSim;
+namespace RaspberryPi.GpioSim;
 
 /// <summary>
 /// A simple script that plays the "outside world" against the simulator.

@@ -1,4 +1,4 @@
-namespace GpioSim;
+namespace RaspberryPi.GpioSim;
 
 public enum HeaderPinKind { Gpio, Power3V3, Power5V, Ground }
 

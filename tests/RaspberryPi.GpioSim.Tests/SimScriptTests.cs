@@ -1,6 +1,6 @@
 using System.Device.Gpio;
 
-namespace GpioSim.Tests;
+namespace RaspberryPi.GpioSim.Tests;
 
 public class SimScriptTests
 {

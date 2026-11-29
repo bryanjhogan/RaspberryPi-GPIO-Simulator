@@ -1,7 +1,7 @@
 using System.Device.Gpio;
 using System.Text;
 
-namespace GpioSim;
+namespace RaspberryPi.GpioSim;
 
 internal static class EventFormat
 {
