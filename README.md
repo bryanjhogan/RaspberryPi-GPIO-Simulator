@@ -1,3 +1,5 @@
+**This is provided as is. It's good enough for my needs right now. I may improve if it I have specific need, but at present I am not planing to add to it.** 
+
 # GpioSim: a Raspberry Pi GPIO simulator for .NET
 
 [![build](https://github.com/bryanjhogan/pi-simulator/actions/workflows/build.yml/badge.svg)](https://github.com/bryanjhogan/pi-simulator/actions/workflows/build.yml)
@@ -37,6 +39,7 @@ inputs from a script. On a Pi, the real driver is used automatically.
 - [Running on a real Raspberry Pi](#running-on-a-real-raspberry-pi)
 - [Repository layout](#repository-layout)
 - [Limitations](#limitations)
+- [License](#license)
 
 ## Quick start
 
@@ -296,3 +299,8 @@ The simulator models pin **logic** only:
 - No electrical behaviour (current, voltage levels, short circuits, switch bounce).
 - A floating input (`PinMode.Input` with nothing driving it) reads Low, whereas real hardware may
   read either value at random.
+
+## License
+
+Released under the [MIT License](LICENSE). You can copy, modify, use and distribute it for any
+purpose, as long as you keep the copyright and license notice.
