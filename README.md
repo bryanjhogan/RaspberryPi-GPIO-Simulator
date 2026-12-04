@@ -2,7 +2,7 @@
 
 # RaspberryPi.GpioSim: a Raspberry Pi GPIO simulator for .NET
 
-[![build](https://github.com/bryanjhogan/pi-simulator/actions/workflows/build.yml/badge.svg)](https://github.com/bryanjhogan/pi-simulator/actions/workflows/build.yml)
+[![build](https://github.com/bryanjhogan/RaspberryPi-GPIO-Simulator/actions/workflows/build.yml/badge.svg)](https://github.com/bryanjhogan/RaspberryPi-GPIO-Simulator/actions/workflows/build.yml)
 
 Write and test Raspberry Pi GPIO code on any machine (Windows, macOS or Linux) without a Pi.
 The same app runs unchanged on a real Pi.
@@ -46,8 +46,8 @@ or play inputs from a script. On a Pi, the real driver is used automatically.
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```bash
-git clone https://github.com/bryanjhogan/pi-simulator.git
-cd pi-simulator
+git clone https://github.com/bryanjhogan/RaspberryPi-GPIO-Simulator.git
+cd RaspberryPi-GPIO-Simulator
 dotnet run --project samples/RaspberryPi.GpioSim.Demo
 ```
 
@@ -216,7 +216,7 @@ Scripts work in tests too:
 await SimScript.RunAsync(sim, SimScript.Parse(["press 17", "wait 100", "release 17"]));
 ```
 
-See [`tests/RaspberryPi.GpioSim.Tests`](https://github.com/bryanjhogan/pi-simulator/tree/main/tests/RaspberryPi.GpioSim.Tests) for more examples.
+See [`tests/RaspberryPi.GpioSim.Tests`](https://github.com/bryanjhogan/RaspberryPi-GPIO-Simulator/tree/main/tests/RaspberryPi.GpioSim.Tests) for more examples.
 
 ## Running on a real Raspberry Pi
 
@@ -269,7 +269,7 @@ The rest of your code is plain `GpioController` code and builds unchanged.
 ## Repository layout
 
 ```
-pi-simulator/
+RaspberryPi-GPIO-Simulator/
 ├── RaspberryPi.GpioSim.slnx            solution
 ├── Directory.Build.props               settings shared by all projects (net10.0, nullable, …)
 ├── src/RaspberryPi.GpioSim/            the library
@@ -304,5 +304,7 @@ The simulator models pin **logic** only:
 
 ## License
 
-Released under the [MIT License](https://github.com/bryanjhogan/pi-simulator/blob/main/LICENSE). You can copy, modify, use and distribute it for any
-purpose, as long as you keep the copyright and license notice.
+Released under the
+[MIT License](https://github.com/bryanjhogan/RaspberryPi-GPIO-Simulator/blob/main/LICENSE).
+You can copy, modify, use and distribute it for any purpose, as long as you keep the copyright and
+license notice.
