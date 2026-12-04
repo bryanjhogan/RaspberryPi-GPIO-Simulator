@@ -1,4 +1,4 @@
-**This is provided as is. It's good enough for my needs right now. I may improve if it I have specific need, but at present I am not planing to add to it.** 
+**This is provided as is. It's good enough for my needs right now. I may improve if it I have specific need, but at present I am not planing to add to it. If you are making use of this project, please let me know.** 
 
 # RaspberryPi.GpioSim: a Raspberry Pi GPIO simulator for .NET
 
