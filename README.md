@@ -28,6 +28,8 @@ or play inputs from a script. On a Pi, the real driver is used automatically.
   Keys:  [1] GPIO17
 ```
 
+▶ [Watch the simulator running (gpio-sim.mp4)](https://github.com/bryanjhogan/RaspberryPi-GPIO-Simulator/blob/main/gpio-sim.mp4)
+
 ## Contents
 
 - [Quick start](#quick-start)
